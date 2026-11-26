@@ -14,6 +14,7 @@ public class Livro {
     private String autor;
     private int ano;
     private boolean disponivel;
+    private String capa;
 
     // Construtor original
     public Livro(String titulo, String autor, int ano) {
@@ -51,6 +52,15 @@ public class Livro {
 
     public int getAno() {
         return ano;
+    }
+
+    // Getter e setter da capa
+    public String getCapa() {
+        return capa;
+    }
+
+    public void setCapa(String capa) {
+        this.capa = capa;
     }
 
     public boolean estaDisponivel() {
