@@ -1,6 +1,8 @@
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.Color;
+import java.awt.Font;
 import javax.swing.*;
 
 public class TelaBiblioteca extends JFrame {
@@ -10,72 +12,109 @@ public class TelaBiblioteca extends JFrame {
     private JTextField campoMatricula;
     private JTextArea areaAcervo;
 
+    private final Color ROXO = new Color(75, 45, 120);
+    private final Color ROXO_CLARO = new Color(240, 234, 250);
+    private final Color BRANCO = Color.WHITE;
+
     public TelaBiblioteca(Biblioteca biblioteca) {
 
         this.biblioteca = biblioteca;
 
-        setTitle("BiblioTech");
-        setSize(760, 480);
+        setTitle("BiblioTech - Sistema de Biblioteca");
+        setSize(800, 550);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-        setLayout(new BorderLayout(10, 10));
+        setLayout(new BorderLayout(15, 15));
 
-        JPanel campos = new JPanel(
-            new GridLayout(2, 2, 8, 8)
+        getContentPane().setBackground(ROXO_CLARO);
+
+        // Título da tela
+        JLabel titulo = new JLabel(
+            "BIBLIOTECH - GERENCIAMENTO DA BIBLIOTECA",
+            SwingConstants.CENTER
         );
 
+        titulo.setFont(new Font("Arial", Font.BOLD, 20));
+        titulo.setForeground(BRANCO);
+        titulo.setOpaque(true);
+        titulo.setBackground(ROXO);
+        titulo.setBorder(
+            BorderFactory.createEmptyBorder(20, 10, 20, 10)
+        );
+
+        add(titulo, BorderLayout.NORTH);
+
+        // Campos de preenchimento
+        JPanel campos = new JPanel(
+            new GridLayout(2, 2, 10, 10)
+        );
+
+        campos.setBackground(ROXO_CLARO);
         campos.setBorder(
-            BorderFactory.createEmptyBorder(
-                10, 10, 0, 10
-            )
+            BorderFactory.createEmptyBorder(15, 20, 15, 20)
         );
 
         campoTitulo = new JTextField();
         campoMatricula = new JTextField();
 
-        campos.add(new JLabel("Titulo do livro:"));
-        campos.add(campoTitulo);
+        JLabel labelTitulo = new JLabel("Título do livro:");
+        JLabel labelMatricula = new JLabel("Matrícula do leitor:");
 
-        campos.add(new JLabel("Matricula do leitor:"));
+        labelTitulo.setFont(new Font("Arial", Font.BOLD, 14));
+        labelMatricula.setFont(new Font("Arial", Font.BOLD, 14));
+
+        campos.add(labelTitulo);
+        campos.add(campoTitulo);
+        campos.add(labelMatricula);
         campos.add(campoMatricula);
 
-        add(campos, BorderLayout.NORTH);
+        JPanel painelSuperior = new JPanel(new BorderLayout());
+        painelSuperior.setBackground(ROXO_CLARO);
+        painelSuperior.add(campos, BorderLayout.CENTER);
 
+        add(painelSuperior, BorderLayout.PAGE_START);
+
+        // Área do acervo
         areaAcervo = new JTextArea();
         areaAcervo.setEditable(false);
         areaAcervo.setLineWrap(true);
         areaAcervo.setWrapStyleWord(true);
-
-        add(
-            new JScrollPane(areaAcervo),
-            BorderLayout.CENTER
+        areaAcervo.setFont(new Font("Monospaced", Font.PLAIN, 14));
+        areaAcervo.setBackground(BRANCO);
+        areaAcervo.setForeground(ROXO);
+        areaAcervo.setBorder(
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)
         );
 
-        JPanel botoes = new JPanel(
-            new FlowLayout()
+        JScrollPane rolagem = new JScrollPane(areaAcervo);
+        rolagem.setBorder(
+            BorderFactory.createTitledBorder("Acervo da Biblioteca")
         );
 
-        JButton botaoEmprestar =
-            new JButton("Emprestar");
-
-        JButton botaoDevolver =
-            new JButton("Devolver");
-
-        JButton botaoAtualizar =
-            new JButton("Atualizar acervo");
-
-        // Liga os botoes aos metodos.
-        botaoEmprestar.addActionListener(
-            e -> emprestar()
+        JPanel painelAcervo = new JPanel(new BorderLayout());
+        painelAcervo.setBackground(ROXO_CLARO);
+        painelAcervo.setBorder(
+            BorderFactory.createEmptyBorder(0, 20, 10, 20)
         );
+        painelAcervo.add(rolagem, BorderLayout.CENTER);
 
-        botaoDevolver.addActionListener(
-            e -> devolver()
-        );
+        add(painelAcervo, BorderLayout.CENTER);
 
-        botaoAtualizar.addActionListener(
-            e -> atualizarAcervo()
-        );
+        // Botões
+        JPanel botoes = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        botoes.setBackground(ROXO_CLARO);
+
+        JButton botaoEmprestar = new JButton("Emprestar");
+        JButton botaoDevolver = new JButton("Devolver");
+        JButton botaoAtualizar = new JButton("Atualizar acervo");
+
+        personalizarBotao(botaoEmprestar);
+        personalizarBotao(botaoDevolver);
+        personalizarBotao(botaoAtualizar);
+
+        botaoEmprestar.addActionListener(e -> emprestar());
+        botaoDevolver.addActionListener(e -> devolver());
+        botaoAtualizar.addActionListener(e -> atualizarAcervo());
 
         botoes.add(botaoEmprestar);
         botoes.add(botaoDevolver);
@@ -84,6 +123,17 @@ public class TelaBiblioteca extends JFrame {
         add(botoes, BorderLayout.SOUTH);
 
         atualizarAcervo();
+    }
+
+    private void personalizarBotao(JButton botao) {
+
+        botao.setBackground(ROXO);
+        botao.setForeground(BRANCO);
+        botao.setFont(new Font("Arial", Font.BOLD, 13));
+        botao.setFocusPainted(false);
+        botao.setBorder(
+            BorderFactory.createEmptyBorder(10, 20, 10, 20)
+        );
     }
 
     private void atualizarAcervo() {
@@ -104,30 +154,27 @@ public class TelaBiblioteca extends JFrame {
 
             JOptionPane.showMessageDialog(
                 this,
-                "Preencha o titulo e a matricula."
+                "Preencha o título e a matrícula."
             );
 
             return;
         }
 
         boolean deuCerto =
-            biblioteca.emprestar(
-                titulo,
-                matricula
-            );
+            biblioteca.emprestar(titulo, matricula);
 
         if (deuCerto) {
 
             JOptionPane.showMessageDialog(
                 this,
-                "Emprestimo realizado com sucesso."
+                "Empréstimo realizado com sucesso."
             );
 
         } else {
 
             JOptionPane.showMessageDialog(
                 this,
-                "Nao foi possivel realizar o emprestimo."
+                "Não foi possível realizar o empréstimo."
             );
         }
 
@@ -142,27 +189,26 @@ public class TelaBiblioteca extends JFrame {
 
             JOptionPane.showMessageDialog(
                 this,
-                "Digite o titulo do livro."
+                "Digite o título do livro."
             );
 
             return;
         }
 
-        boolean deuCerto =
-            biblioteca.devolver(titulo);
+        boolean deuCerto = biblioteca.devolver(titulo);
 
         if (deuCerto) {
 
             JOptionPane.showMessageDialog(
                 this,
-                "Devolucao realizada com sucesso."
+                "Devolução realizada com sucesso."
             );
 
         } else {
 
             JOptionPane.showMessageDialog(
                 this,
-                "Nao foi possivel realizar a devolucao."
+                "Não foi possível realizar a devolução."
             );
         }
 
@@ -171,39 +217,22 @@ public class TelaBiblioteca extends JFrame {
 
     public static void main(String[] args) {
 
-        Biblioteca biblioteca =
-            new Biblioteca();
+        Biblioteca biblioteca = new Biblioteca();
 
         biblioteca.cadastrarLivro(
-            new Livro(
-                "Dom Casmurro",
-                "Machado de Assis",
-                1899
-            )
+            new Livro("Dom Casmurro", "Machado de Assis", 1899)
         );
 
         biblioteca.cadastrarLivro(
-            new Livro(
-                "Capitaes da Areia",
-                "Jorge Amado",
-                1937
-            )
+            new Livro("Capitães da Areia", "Jorge Amado", 1937)
         );
 
         biblioteca.cadastrarLeitor(
-            new Leitor(
-                "Pedro Alves",
-                "2026010",
-                1
-            )
+            new Leitor("Pedro Alves", "2026010", 1)
         );
 
         biblioteca.cadastrarLeitor(
-            new Leitor(
-                "Ana Lima",
-                "2026011",
-                2
-            )
+            new Leitor("Ana Lima", "2026011", 2)
         );
 
         SwingUtilities.invokeLater(() -> {
