@@ -1,3 +1,4 @@
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -118,29 +119,18 @@ public class LivroDAO {
 
             while (resultado.next()) {
 
-                Livro livro = new Livro(
-                    resultado.getInt("id"),
-                    resultado.getString("titulo"),
-                    resultado.getString("autor"),
-                    resultado.getInt("ano")
-                );
-
-                livro.setCapa(
-                    resultado.getString("capa")
-                );
-
+                Livro livro = mapearLivro(resultado);
                 livros.add(livro);
             }
 
+            return livros;
+
         } catch (SQLException e) {
 
-            System.out.println(
-                "Erro ao listar livros: " +
-                e.getMessage()
+            throw new PersistenciaException(
+                "Não foi possível consultar os livros.", e
             );
         }
-
-        return livros;
     }
 
     // Busca um livro pelo ID
@@ -161,30 +151,18 @@ public class LivroDAO {
 
                 if (resultado.next()) {
 
-                    Livro livro = new Livro(
-                        resultado.getInt("id"),
-                        resultado.getString("titulo"),
-                        resultado.getString("autor"),
-                        resultado.getInt("ano")
-                    );
-
-                    livro.setCapa(
-                        resultado.getString("capa")
-                    );
-
-                    return livro;
+                    return mapearLivro(resultado);
                 }
+
+                return null;
             }
 
         } catch (SQLException e) {
 
-            System.out.println(
-                "Erro ao buscar livro: " +
-                e.getMessage()
+            throw new PersistenciaException(
+                "Não foi possível buscar o livro por ID.", e
             );
         }
-
-        return null;
     }
 
     // Busca livros pelo título ou parte dele
@@ -212,30 +190,19 @@ public class LivroDAO {
 
                 while (resultado.next()) {
 
-                    Livro livro = new Livro(
-                        resultado.getInt("id"),
-                        resultado.getString("titulo"),
-                        resultado.getString("autor"),
-                        resultado.getInt("ano")
-                    );
-
-                    livro.setCapa(
-                        resultado.getString("capa")
-                    );
-
+                    Livro livro = mapearLivro(resultado);
                     livros.add(livro);
                 }
             }
 
+            return livros;
+
         } catch (SQLException e) {
 
-            System.out.println(
-                "Erro ao buscar livros: " +
-                e.getMessage()
+            throw new PersistenciaException(
+                "Não foi possível buscar livros por título.", e
             );
         }
-
-        return livros;
     }
 
     // Atualiza a capa de um livro
@@ -256,12 +223,25 @@ public class LivroDAO {
 
         } catch (SQLException e) {
 
-            System.out.println(
-                "Erro ao atualizar capa: " +
-                e.getMessage()
+            throw new PersistenciaException(
+                "Não foi possível atualizar a capa.", e
             );
-
-            return false;
         }
+    }
+
+    // Converte os dados do banco em um objeto Livro
+    private Livro mapearLivro(ResultSet resultado)
+            throws SQLException {
+
+        Livro livro = new Livro(
+            resultado.getInt("id"),
+            resultado.getString("titulo"),
+            resultado.getString("autor"),
+            resultado.getInt("ano")
+        );
+
+        livro.setCapa(resultado.getString("capa"));
+
+        return livro;
     }
 }
