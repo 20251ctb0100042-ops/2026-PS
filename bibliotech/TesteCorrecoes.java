@@ -1,3 +1,4 @@
+
 public class TesteCorrecoes {
 
     public static void main(String[] args) {
@@ -7,7 +8,7 @@ public class TesteCorrecoes {
         int passaram = 0;
         int falharam = 0;
 
-        // Teste da listagem
+        // P1 - Livro da listagem nasce disponível
         try {
             java.util.List<Livro> livros = dao.listarLivros();
 
@@ -27,24 +28,21 @@ public class TesteCorrecoes {
             }
 
         } catch (Exception e) {
-            System.out.println(
-                "FALHOU  P1 livro da listagem: " + e.getMessage()
-            );
+            System.out.println("FALHOU P1 listagem: " + e.getMessage());
             falharam++;
         }
 
-        // Teste da busca por ID
+        // P1 - Livro da busca por ID nasce disponível
         try {
             java.util.List<Livro> livros = dao.listarLivros();
 
             if (!livros.isEmpty()) {
 
-                int id = livros.get(0).getId();
-
-                Livro livro = dao.buscarLivroPorId(id);
+                Livro livro = dao.buscarLivroPorId(
+                    livros.get(0).getId()
+                );
 
                 if (livro != null && livro.estaDisponivel()) {
-
                     System.out.println(
                         "OK      P1 livro da busca por id nasce disponivel"
                     );
@@ -58,16 +56,91 @@ public class TesteCorrecoes {
                 }
 
             } else {
+                System.out.println("FALHOU P1 nenhum livro cadastrado");
+                falharam++;
+            }
+
+        } catch (Exception e) {
+            System.out.println("FALHOU P1 busca: " + e.getMessage());
+            falharam++;
+        }
+
+        // P3 - Cadastro válido e salvo
+        String tituloTeste = "Livro de teste da Aula 47";
+        boolean cadastrado = false;
+        int idCadastrado = -1;
+
+        try {
+            cadastrado = dao.adicionarLivro(
+                tituloTeste,
+                "Autor de Teste",
+                2020
+            );
+
+            if (cadastrado) {
                 System.out.println(
-                    "FALHOU  P1 nenhum livro cadastrado"
+                    "OK      P3 cadastro valido e salvo"
+                );
+                passaram++;
+
+            } else {
+                System.out.println(
+                    "FALHOU  P3 cadastro valido e salvo"
                 );
                 falharam++;
             }
 
         } catch (Exception e) {
-            System.out.println(
-                "FALHOU  P1 busca por id: " + e.getMessage()
-            );
+            System.out.println("FALHOU P3 cadastro: " + e.getMessage());
+            falharam++;
+        }
+
+        // P3 - Livro aparece na busca por título
+        try {
+            java.util.List<Livro> encontrados =
+                dao.buscarLivrosPorTitulo(tituloTeste);
+
+            if (cadastrado && !encontrados.isEmpty()) {
+
+                idCadastrado = encontrados.get(0).getId();
+
+                System.out.println(
+                    "OK      P3 livro cadastrado aparece na busca por titulo"
+                );
+                passaram++;
+
+            } else {
+                System.out.println(
+                    "FALHOU  P3 livro cadastrado aparece na busca por titulo"
+                );
+                falharam++;
+            }
+
+        } catch (Exception e) {
+            System.out.println("FALHOU P3 busca: " + e.getMessage());
+            falharam++;
+        }
+
+        // P3 - Apagar o livro criado pelo teste
+        try {
+            boolean excluido = idCadastrado > 0 &&
+                dao.excluirLivro(idCadastrado);
+
+            if (excluido) {
+                System.out.println(
+                    "OK      P3 o teste limpou o que criou"
+                );
+                passaram++;
+
+            } else {
+                System.out.println(
+                    "FALHOU  P3 o teste limpou o que criou"
+                );
+                falharam++;
+            }
+
+        } catch (Exception e) {
+            System.out.println("FALHOU P3 exclusão: " + e.getMessage());
             falharam++;
         }
 

@@ -104,6 +104,7 @@ public class TelaLivros extends JFrame {
         JButton atualizar = new JButton("Atualizar listagem");
         JButton mostrarTodos = new JButton("Mostrar todos");
         JButton botaoCapa = new JButton("Selecionar capa");
+        JButton botaoNovoLivro = new JButton("Novo livro");
 
         linhaTitulo.add(new JLabel("Título:"));
         linhaTitulo.add(campoTitulo);
@@ -111,6 +112,7 @@ public class TelaLivros extends JFrame {
         linhaTitulo.add(atualizar);
         linhaTitulo.add(mostrarTodos);
         linhaTitulo.add(botaoCapa);
+        linhaTitulo.add(botaoNovoLivro);
 
         painelControles.add(linhaId);
         painelControles.add(linhaTitulo);
@@ -143,6 +145,16 @@ public class TelaLivros extends JFrame {
 
         botaoCapa.addActionListener(e -> selecionarCapa());
 
+        // Abrir tela de cadastro
+        botaoNovoLivro.addActionListener(e -> novoLivro());
+
+        carregarLivros();
+    }
+
+    // Abrir cadastro de livro
+    private void novoLivro() {
+        TelaCadastroLivro cadastro = new TelaCadastroLivro(this);
+        cadastro.setVisible(true);
         carregarLivros();
     }
 
