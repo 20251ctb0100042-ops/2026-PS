@@ -192,3 +192,27 @@ A aplicação utiliza as seguintes variáveis de ambiente:
 - `DB_PASSWORD`: senha do usuário do banco de dados.
 
 Essas variáveis devem estar configuradas no ambiente em que a aplicação será executada. Não é recomendado publicar senhas ou outras informações de acesso no repositório GitHub.
+
+## Como recriar o banco de dados
+
+O projeto utiliza o MariaDB e o banco de dados `bibliotech`.
+
+Para recriar o banco, inicie o MariaDB e execute o arquivo `banco.sql`:
+
+```bash
+sudo service mariadb start
+mariadb -u root -p < banco.sql
+```
+
+A aplicação utiliza as variáveis de ambiente `DB_USER` e `DB_PASSWORD` para realizar a conexão.
+
+## Correções realizadas — Parte 3
+
+| Problema | Correção |
+|---|---|
+| Busca por ID confundia erro de conexão com livro inexistente | O método `buscarLivroPorId()` passou a lançar `PersistenciaException` quando ocorre erro no banco. |
+| Tela interpretava erro de conexão como livro não encontrado | O método `buscarLivro()` passou a tratar a exceção e mostrar uma mensagem de erro. |
+| Busca por título confundia erro de conexão com resultado vazio | O método `buscarLivrosPorTitulo()` passou a lançar `PersistenciaException` quando ocorre erro no banco. |
+| Tela apagava a tabela quando a busca por título falhava | O método `buscarPorTitulo()` passou a tratar a exceção antes de limpar e atualizar a tabela. |
+
+As duas buscas agora diferenciam uma consulta sem resultados de uma falha na conexão com o MariaDB.

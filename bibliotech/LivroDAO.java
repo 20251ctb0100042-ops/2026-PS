@@ -1,3 +1,4 @@
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -151,6 +152,7 @@ public class LivroDAO {
                     return mapearLivro(resultado);
                 }
 
+                // Consulta funcionou, mas o livro não existe.
                 return null;
             }
 
@@ -184,6 +186,7 @@ public class LivroDAO {
                     livros.add(mapearLivro(resultado));
                 }
 
+                // Consulta funcionou, mesmo que não encontre livros.
                 return livros;
             }
 

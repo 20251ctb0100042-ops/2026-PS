@@ -145,7 +145,6 @@ public class TelaLivros extends JFrame {
 
         botaoCapa.addActionListener(e -> selecionarCapa());
 
-        // Abrir tela de cadastro
         botaoNovoLivro.addActionListener(e -> novoLivro());
 
         carregarLivros();
@@ -260,28 +259,12 @@ public class TelaLivros extends JFrame {
             return;
         }
 
+        // Consultar o banco antes de limpar a tabela.
+        Livro livro;
+
         try {
 
-            Livro livro = dao.buscarLivroPorId(id);
-
-            modelo.setRowCount(0);
-
-            if (livro != null) {
-
-                adicionarLinha(livro);
-                status.setText("Livro encontrado.");
-
-            } else {
-
-                status.setText("Nenhum livro encontrado.");
-
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Nenhum livro encontrado com esse ID.",
-                    "Busca",
-                    JOptionPane.INFORMATION_MESSAGE
-                );
-            }
+            livro = dao.buscarLivroPorId(id);
 
         } catch (PersistenciaException e) {
 
@@ -290,9 +273,31 @@ public class TelaLivros extends JFrame {
 
             JOptionPane.showMessageDialog(
                 this,
-                "Não foi possível buscar o livro por ID.",
+                "Não foi possível buscar o livro. Verifique a conexão com o MariaDB.",
                 "Erro de conexão",
                 JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        // Só limpa a tabela se a consulta funcionar.
+        modelo.setRowCount(0);
+
+        if (livro != null) {
+
+            adicionarLinha(livro);
+            status.setText("Livro encontrado.");
+
+        } else {
+
+            status.setText("Nenhum livro encontrado.");
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Nenhum livro encontrado com esse ID.",
+                "Busca",
+                JOptionPane.INFORMATION_MESSAGE
             );
         }
     }
@@ -314,27 +319,12 @@ public class TelaLivros extends JFrame {
             return;
         }
 
+        // Consultar o banco antes de limpar a tabela.
+        List<Livro> livros;
+
         try {
 
-            List<Livro> livros = dao.buscarLivrosPorTitulo(titulo);
-
-            modelo.setRowCount(0);
-
-            for (Livro livro : livros) {
-                adicionarLinha(livro);
-            }
-
-            status.setText("Resultados encontrados: " + livros.size());
-
-            if (livros.isEmpty()) {
-
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Nenhum livro encontrado.",
-                    "Busca",
-                    JOptionPane.INFORMATION_MESSAGE
-                );
-            }
+            livros = dao.buscarLivrosPorTitulo(titulo);
 
         } catch (PersistenciaException e) {
 
@@ -343,9 +333,30 @@ public class TelaLivros extends JFrame {
 
             JOptionPane.showMessageDialog(
                 this,
-                "Não foi possível buscar livros por título.",
+                "Não foi possível buscar os livros. Verifique a conexão com o MariaDB.",
                 "Erro de conexão",
                 JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        // Só limpa a tabela se a consulta funcionar.
+        modelo.setRowCount(0);
+
+        for (Livro livro : livros) {
+            adicionarLinha(livro);
+        }
+
+        status.setText("Resultados encontrados: " + livros.size());
+
+        if (livros.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Nenhum livro encontrado.",
+                "Busca",
+                JOptionPane.INFORMATION_MESSAGE
             );
         }
     }
@@ -453,7 +464,6 @@ public class TelaLivros extends JFrame {
 
         } catch (PersistenciaException e) {
 
-            // Tentar remover a imagem se o banco falhar
             if (caminho != null) {
                 try {
                     Files.deleteIfExists(Path.of(caminho));
