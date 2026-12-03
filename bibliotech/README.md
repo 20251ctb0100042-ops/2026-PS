@@ -216,3 +216,29 @@ A aplicação utiliza as variáveis de ambiente `DB_USER` e `DB_PASSWORD` para r
 | Tela apagava a tabela quando a busca por título falhava | O método `buscarPorTitulo()` passou a tratar a exceção antes de limpar e atualizar a tabela. |
 
 As duas buscas agora diferenciam uma consulta sem resultados de uma falha na conexão com o MariaDB.
+
+
+## Leitores (Aula 48)
+
+O cadastro de leitores passou a morar no banco. O caminho de um leitor, da tabela até a janela:
+
+| Camada | Arquivo | O que faz |
+|---|---|---|
+| tabela | `banco.sql` (tabela `leitores`) | Guarda nome, matrícula sem repetição e limite de empréstimos |
+| classe | `Leitor.java` | Representa o leitor em Java e guarda o ID gerado pelo banco |
+| DAO | `LeitorDAO.java` | Cadastra, busca por matrícula, lista e exclui leitores |
+| regras | `ValidadorLeitor.java` | Exige nome e matrícula e limita os empréstimos entre 1 e 5 |
+| janela | `TelaLeitores.java` | Formulário de cadastro e tabela dos leitores |
+| exceção | `LeitorInvalidoException.java` | Informa quando os dados do leitor são inválidos |
+| teste | `TesteLeitores.java` | Faz 7 verificações do RF02 contra o banco |
+
+Para conferir:
+
+```bash
+sudo mariadb < banco.sql
+javac -cp ".:lib/*" *.java
+java -cp ".:lib/*" TesteLeitores
+java -cp ".:lib/*" TelaLeitores
+```
+
+O que ainda falta: registrar empréstimo e devolução no banco (hoje eles só existem na memória, na `TelaBiblioteca`) e os relatórios.

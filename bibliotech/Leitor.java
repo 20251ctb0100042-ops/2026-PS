@@ -1,3 +1,4 @@
+
 /*
  * Disciplina: 2026-PS
  * Projeto   : bibliotech
@@ -8,9 +9,11 @@
 
 public class Leitor extends Usuario {
 
+    private int id;
     private int limiteEmprestimos;
     private int livrosEmMaos;
 
+    // Construtor original.
     public Leitor(
         String nome,
         String matricula,
@@ -19,6 +22,22 @@ public class Leitor extends Usuario {
         super(nome, matricula);
         this.limiteEmprestimos = limiteEmprestimos;
         this.livrosEmMaos = 0;
+    }
+
+    // Novo construtor: recebe também o ID do banco.
+    public Leitor(
+        int id,
+        String nome,
+        String matricula,
+        int limiteEmprestimos
+    ) {
+        this(nome, matricula, limiteEmprestimos);
+        this.id = id;
+    }
+
+    // Retorna o ID.
+    public int getId() {
+        return id;
     }
 
     public int getLimiteEmprestimos() {
